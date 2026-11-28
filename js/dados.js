@@ -264,7 +264,7 @@ const NOTIFICACOES_PADRAO = [
   },
   {
     titulo: "Ana Clara (Cafeteria Vila Nova) respondeu",
-    texto: "Olá Richard! Adoramos seu perfil no Conecta+. Quando podemos conversar sobre os posts da semana?",
+    texto: "Olá Richard! Adoramos seu perfil no Conecta Mais. Quando podemos conversar sobre os posts da semana?",
     tempo: "Há 15 min"
   },
   {
@@ -438,15 +438,15 @@ function removerCandidaturaLocal(usuarioId, candidaturaId) {
 // Contatos demonstrativos do Chat Direto (usados no Painel)
 const CONTATOS_CHAT = {
   ana: {
-    titulo: "💬 Ana Clara — Cafeteria & Bistrô Vila Nova",
+    titulo: "Ana Clara - Cafeteria & Bistrô Vila Nova",
     nome: "Ana Clara",
     respostaAuto: "Perfeito! Combinado, vamos te enviar o briefing dos posts por aqui ainda hoje.",
     iniciais: [
-      { tipo: "recebida", autor: "Ana Clara", hora: "10:15", texto: "Olá! Vimos seu perfil no Conecta+ e gostamos muito das suas habilidades. Você tem disponibilidade para 3 posts por semana?" }
+      { tipo: "recebida", autor: "Ana Clara", hora: "10:15", texto: "Olá! Vimos seu perfil no Conecta Mais e gostamos muito das suas habilidades. Você tem disponibilidade para 3 posts por semana?" }
     ]
   },
   lucas: {
-    titulo: "💬 Lucas Ferreira — Estúdio PodCortes Digital",
+    titulo: "Lucas Ferreira - Estúdio PodCortes Digital",
     nome: "Lucas Ferreira",
     respostaAuto: "Show! Vou liberar a pasta com o episódio desta semana para você testar os 5 cortes no CapCut.",
     iniciais: [
@@ -454,7 +454,7 @@ const CONTATOS_CHAT = {
     ]
   },
   mariana: {
-    titulo: "💬 Mariana Rocha — Loja UrbanStyle E-commerce",
+    titulo: "Mariana Rocha - Loja UrbanStyle E-commerce",
     nome: "Mariana Rocha",
     respostaAuto: "Ótimo! Nosso atendimento noturno começa às 18h30 e temos scripts prontos para facilitar.",
     iniciais: [
@@ -466,7 +466,7 @@ const CONTATOS_CHAT = {
 // Microtutoriais práticos clicáveis na aba Início do Painel
 const MICROTUTORIAIS_PAINEL = [
   {
-    titulo: "Como cobrar pelo seu 1º pacote de posts 💡",
+    titulo: "Como cobrar pelo seu 1º pacote de posts",
     sub: "Monte pacotes simples e acessíveis para cafeterias, salões e comércios do bairro",
     passos: [
       "1. Ofereça um pacote fechado semanal (ex: 3 artes no Canva + 2 Reels curtos editados)",
@@ -481,7 +481,7 @@ const MICROTUTORIAIS_PAINEL = [
     vagaId: 9
   },
   {
-    titulo: "5 formas de monetizar organização no Notion 📘",
+    titulo: "5 formas de monetizar organização no Notion",
     sub: "Transforme sua organização de estudos em serviços rápidos e recorrentes",
     passos: [
       "1. Crie um painel universitário completo (provas, notas, leituras e TCC)",
@@ -496,12 +496,12 @@ const MICROTUTORIAIS_PAINEL = [
     vagaId: 4
   },
   {
-    titulo: "Portfólio rápido mesmo sem clientes prévios 🚀",
+    titulo: "Portfólio rápido mesmo sem clientes prévios",
     sub: "Conquiste sua primeira vaga criando 2 amostras demonstrativas hoje mesmo",
     passos: [
       "1. Escolha um comércio real do seu bairro e crie 2 artes ou 2 cortes demonstrativos",
       "2. Salve os arquivos organizados em uma pasta limpa no Google Drive",
-      "3. Envie o link da pasta junto com sua candidatura em 1 clique no Conecta+"
+      "3. Envie o link da pasta junto com sua candidatura no Conecta Mais"
     ],
     precos: [
       ["Semana Teste / Projeto Piloto", "R$ 120/sem"],

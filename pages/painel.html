@@ -35,20 +35,21 @@
       </a>
 
       <nav class="menu-pill">
-        <button class="menu-btn active" data-sec="sec-inicio">🏠 Início</button>
-        <button class="menu-btn" data-sec="sec-vagas">💼 Oportunidades</button>
-        <button class="menu-btn" data-sec="sec-favoritos">❤️ Favoritos (<span id="contFav">0</span>)</button>
-        <button class="menu-btn" data-sec="sec-candidaturas">💬 Chat (<span id="contCand">0</span>)</button>
-        <button class="menu-btn" data-sec="sec-perfil">👤 Perfil</button>
+        <button class="menu-btn active" data-sec="sec-inicio">Início</button>
+        <button class="menu-btn" data-sec="sec-vagas">Oportunidades</button>
+        <button class="menu-btn" data-sec="sec-favoritos">Favoritos (<span id="contFav">0</span>)</button>
+        <button class="menu-btn" data-sec="sec-candidaturas">Chat (<span id="contCand">0</span>)</button>
+        <button class="menu-btn" data-sec="sec-perfil">Perfil</button>
       </nav>
 
       <div class="header-right">
         <button type="button" class="potencial-chip" id="btnAbrirSimuladorTopo" title="Abrir Simulador Financeiro">
-          📈 R$ 850/mês
+          Potencial: R$ 850/mês
         </button>
 
-        <button class="notif-btn" id="btnAbrirAlertas" title="Central de Notificações">
-          🔔 <span class="notif-count" id="contNotif">3</span>
+        <button class="notif-btn" id="btnAbrirAlertas" title="Central de Notificações" aria-label="Notificações">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-count" id="contNotif">3</span>
         </button>
 
         <div class="user-chip" id="btnAbrirPerfilTopo" title="Abrir Meu Perfil">
@@ -75,14 +76,14 @@
           <div class="welcome-top">
             <div class="avatar-grande" id="avatarGrande">RM</div>
             <div>
-              <h1 id="saudacaoUsuario">Olá, Richard! 👋</h1>
-              <p id="resumoRotina">Pronto para turbinar sua renda extra hoje? Você tem 12 oportunidades compatíveis.</p>
+              <h1 id="saudacaoUsuario">Olá, Richard!</h1>
+              <p id="resumoRotina">Confira as 12 oportunidades compatíveis com sua rotina hoje.</p>
             </div>
           </div>
 
           <div class="quick-actions">
             <button type="button" class="qa-card qa-blue" data-go="sec-vagas">
-              <span class="qa-icon">💼</span>
+              <span class="qa-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
               <div>
                 <strong>Ver Oportunidades</strong>
                 <small>Explorar todas (12)</small>
@@ -90,7 +91,7 @@
             </button>
 
             <button type="button" class="qa-card qa-green" data-go="sec-perfil">
-              <span class="qa-icon">✨</span>
+              <span class="qa-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span>
               <div>
                 <strong>Minhas Habilidades</strong>
                 <small>Atualizar tags e dias</small>
@@ -98,7 +99,7 @@
             </button>
 
             <button type="button" class="qa-card qa-amber" data-go="sec-financeiro">
-              <span class="qa-icon">📈</span>
+              <span class="qa-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
               <div>
                 <strong>Simular Ganhos</strong>
                 <small>Planejar meta mensal</small>
@@ -147,25 +148,25 @@
       <div class="micro-block">
         <div class="sec-head" style="margin-bottom: 14px;">
           <div>
-            <h2>Novidades &amp; Microtutoriais 💡</h2>
+            <h2>Novidades &amp; Microtutoriais</h2>
             <p class="sec-sub">Guias rápidos de 3 a 5 minutos para monetizar suas habilidades do zero</p>
           </div>
         </div>
         <div class="micro-grid">
           <article class="micro-card micro-amber clicavel" data-micro="0">
-            <span>✦ DICA • 3 MIN</span>
+            <span>DICA • 3 MIN</span>
             <strong>Como cobrar pelo seu 1º pacote de posts</strong>
             <small>Pacote básico (2 posts/sem): R$ 300/mês • Local (3 posts + 2 Reels): R$ 550/mês.</small>
           </article>
 
           <article class="micro-card micro-blue clicavel" data-micro="1">
-            <span>✦ GUIA • 4 MIN</span>
+            <span>GUIA • 4 MIN</span>
             <strong>5 formas de monetizar organização no Notion</strong>
             <small>Templates estudantis (R$ 60) • Painel para pequeno negócio (R$ 150/projeto).</small>
           </article>
 
           <article class="micro-card micro-green clicavel" data-micro="2">
-            <span>✦ AULA • 5 MIN</span>
+            <span>AULA • 5 MIN</span>
             <strong>Portfólio rápido mesmo sem clientes prévios</strong>
             <small>Crie 2 exemplos demonstrativos para comércios do bairro e envie na candidatura.</small>
           </article>
@@ -195,11 +196,11 @@
 
       <div class="filter-chips" id="filtrosPainel">
         <button type="button" class="chip-filtro active" data-filtro="todas">Todas (12)</button>
-        <button type="button" class="chip-filtro" data-filtro="match95">⭐ 95%+ Match</button>
-        <button type="button" class="chip-filtro" data-filtro="remoto">🏠 100% Remoto</button>
-        <button type="button" class="chip-filtro" data-filtro="curto">⚡ Até 2h/dia</button>
-        <button type="button" class="chip-filtro" data-filtro="facil">🟢 Esforço Fácil</button>
-        <button type="button" class="chip-filtro" data-filtro="mensal">📅 Mensal</button>
+        <button type="button" class="chip-filtro" data-filtro="match95">95%+ Match</button>
+        <button type="button" class="chip-filtro" data-filtro="remoto">100% Remoto</button>
+        <button type="button" class="chip-filtro" data-filtro="curto">Até 2h/dia</button>
+        <button type="button" class="chip-filtro" data-filtro="facil">Esforço Fácil</button>
+        <button type="button" class="chip-filtro" data-filtro="mensal">Mensal</button>
       </div>
 
       <div class="cards-grid" id="listaVagasPainel"></div>
@@ -251,7 +252,7 @@
 
         <!-- JANELA DE CHAT ATIVA -->
         <div class="perfil-box">
-          <h3 id="chatTituloContato" style="margin-top:0;">💬 Ana Clara — Cafeteria &amp; Bistrô Vila Nova</h3>
+          <h3 id="chatTituloContato" style="margin-top:0;">Ana Clara - Cafeteria &amp; Bistrô Vila Nova</h3>
           <div id="mensagensChat" class="chat-box"></div>
           <div class="chat-quick-replies">
             <button type="button" class="quick-reply-btn">Sim! Tenho disponibilidade à noite e sábados.</button>
@@ -289,7 +290,7 @@
     <section id="sec-financeiro" class="painel-sec">
       <div class="sec-head">
         <div>
-          <h2>Painel Financeiro &amp; Simulador de Ganhos 📈</h2>
+          <h2>Painel Financeiro &amp; Simulador de Ganhos</h2>
           <p class="sec-sub">Combine atividades flexíveis (média de R$ 35 a R$ 55/hora) para alcançar sua meta mensal</p>
         </div>
         <button type="button" class="btn-link-outline" data-go="sec-inicio">← Voltar ao Início</button>
@@ -361,7 +362,7 @@
           <button type="button" class="btn-voltar-pill" id="btnVoltarDasDetalhes">← Voltar às Oportunidades</button>
           <div>
             <h2 id="detTituloVaga">Detalhes da Oportunidade</h2>
-            <p class="sec-sub" id="detEmpresaVaga">Empresa parceira • ⭐ 4.9</p>
+            <p class="sec-sub" id="detEmpresaVaga">Empresa parceira • 4.9</p>
           </div>
         </div>
         <button type="button" class="btn-link-outline" id="btnFavDetalheTopo">♡ Salvar nos Favoritos</button>
@@ -388,7 +389,7 @@
           </div>
 
           <div class="detalhe-bloco detalhe-diferenciais">
-            <strong>🎓 Amigável para estudantes:</strong> Não exige experiência formal prévia. Horários flexíveis no contraturno e suporte inicial do contratante.
+            <strong>Amigável para estudantes:</strong> Não exige experiência formal prévia. Horários flexíveis no contraturno e suporte inicial do contratante.
           </div>
         </div>
 
@@ -397,7 +398,7 @@
           <div class="detalhe-ganho-box">
             <small>Remuneração Estimada</small>
             <strong id="detValorVaga">R$ 500 – R$ 850/mês</strong>
-            <span id="detPagamentoVaga">💰 Pagamento via PIX</span>
+            <span id="detPagamentoVaga">Pagamento via PIX</span>
           </div>
 
           <div class="detalhe-resumo-lista">
@@ -412,7 +413,7 @@
           </button>
 
           <button type="button" class="btn-link-outline btn-lg-full" id="btnIrChatDetalhe">
-            💬 Tirar Dúvidas no Chat
+            Tirar Dúvidas no Chat
           </button>
 
           <button type="button" class="btn-outline-neutro btn-lg-full" id="btnFavDetalheLateral">
@@ -430,8 +431,8 @@
         <div class="detalhe-head-left">
           <button type="button" class="btn-voltar-pill" data-go="sec-detalhe-vaga">← Voltar aos Detalhes</button>
           <div>
-            <h2>Formulário de Candidatura Rápida ✨</h2>
-            <p class="sec-sub">Seu perfil do Conecta+ será anexado automaticamente em 1 clique</p>
+            <h2>Formulário de Candidatura</h2>
+            <p class="sec-sub">Seu perfil do Conecta Mais será anexado automaticamente</p>
           </div>
         </div>
       </div>
@@ -461,7 +462,7 @@
         </div>
 
         <aside class="perfil-box">
-          <h3>💡 Dica para se destacar</h3>
+          <h3>Dica para se destacar</h3>
           <p class="sec-sub" style="line-height: 1.6; margin-top: 8px;">
             Contratantes valorizam jovens pontuais e claros sobre os horários disponíveis. Confirme os dias em que você pode responder e entregue sempre uma pequena amostra se tiver!
           </p>
@@ -475,16 +476,16 @@
     <section id="sec-candidatura-sucesso" class="painel-sec">
       <div class="sucesso-card-central">
         <div class="sucesso-icone-verde">✓</div>
-        <h2>Candidatura Enviada com Sucesso! 🎉</h2>
+        <h2>Candidatura Enviada com Sucesso!</h2>
         <p id="sucessoTextoVaga">
-          Sua candidatura e seu perfil do Conecta+ já foram entregues ao contratante.
+          Sua candidatura e seu perfil do Conecta Mais já foram entregues ao contratante.
         </p>
         <div class="sucesso-protocolo" id="sucessoProtocolo">Protocolo #CM-2026-001 • Status: Enviada</div>
 
         <div class="sucesso-acoes">
-          <button type="button" class="btn-azul" data-go="sec-candidaturas">💬 Ir para o Chat Direto</button>
+          <button type="button" class="btn-azul" data-go="sec-candidaturas">Ir para o Chat Direto</button>
           <button type="button" class="btn-link-outline" data-go="sec-vagas">Explorar Mais Vagas</button>
-          <button type="button" class="btn-outline-neutro" data-go="sec-inicio">🏠 Voltar ao Início</button>
+          <button type="button" class="btn-outline-neutro" data-go="sec-inicio">Voltar ao Início</button>
         </div>
       </div>
     </section>
@@ -497,7 +498,7 @@
         <div class="detalhe-head-left">
           <button type="button" class="btn-voltar-pill" data-go="sec-inicio">← Voltar ao Início</button>
           <div>
-            <h2 id="microTituloPagina">Microtutorial Prático 💡</h2>
+            <h2 id="microTituloPagina">Microtutorial Prático</h2>
             <p class="sec-sub" id="microSubPagina">Guia rápido passo a passo para aplicar hoje mesmo</p>
           </div>
         </div>
@@ -528,7 +529,7 @@
       <div class="perfil-box">
         <div class="perfil-progresso-topo">
           <div>
-            <h2>Meu Perfil &amp; Preferências de Trabalho — Conecta+</h2>
+            <h2>Meu Perfil &amp; Preferências de Trabalho - Conecta Mais</h2>
             <p class="sec-sub">Quanto mais completo seu perfil, maior a chance de Match com contratantes</p>
           </div>
           <span class="tag-verde" id="perfilNivelBadge">Perfil 85% completo</span>
@@ -573,8 +574,8 @@
   </main>
 
   <footer class="painel-footer">
-    <span>© 2026 Conecta+ • Conectando pessoas a novas oportunidades.</span>
-    <span class="status-banco-pill" id="statusConexaoBanco">💾 Modo Demonstração Local</span>
+    <span>© 2026 Conecta Mais • Conectando pessoas a novas oportunidades.</span>
+    <span class="status-banco-pill" id="statusConexaoBanco">Modo Demonstração Local</span>
   </footer>
 
   <!-- TOAST DE NOTIFICAÇÃO FLUTUANTE -->

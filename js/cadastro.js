@@ -23,7 +23,7 @@ const textosEtapas = {
   1: { titulo: "Dados Pessoais", sub: "Comece informando seus dados básicos de acesso gratuito." },
   2: { titulo: "Perfil Acadêmico & Inclusão", sub: "Conte como você estuda e qual dispositivo utiliza." },
   3: { titulo: "Habilidades & Disponibilidade", sub: "Marque o que você já sabe fazer e os dias livres." },
-  4: { titulo: "Finalização & Proteção de Dados (LGPD)", sub: "Revise os termos e conclua seu cadastro gratuito no Conecta+." }
+  4: { titulo: "Finalização & Proteção de Dados (LGPD)", sub: "Revise os termos e conclua seu cadastro gratuito no Conecta Mais." }
 };
 
 // 1. Atualiza qual etapa está visível na tela
@@ -56,7 +56,7 @@ function mostrarEtapa(numero) {
     const resumoBox = document.getElementById("resumoCadastroBox");
     if (resumoBox) {
       resumoBox.innerHTML =
-        "<strong>📋 Resumo do seu perfil:</strong><br>" +
+        "<strong>Resumo do seu perfil:</strong><br>" +
         "Nome: " + (campoNome.value.trim() || "Não informado") + " • Meta: R$ " + (campoMeta.value || "1250") + "/mês<br>" +
         "Habilidades: " + habs.join(", ") + "<br>" +
         "Dias livres: " + dias.join(", ");

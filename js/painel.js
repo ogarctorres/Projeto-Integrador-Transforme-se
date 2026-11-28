@@ -30,11 +30,22 @@ function carregarDadosUsuario() {
   const iniciais = partes.slice(0, 2).map(function (p) { return p[0].toUpperCase(); }).join("");
 
   document.getElementById("badgeNomeUsuario").textContent = primeiroNome;
-  document.getElementById("avatarIniciais").textContent = iniciais;
-  document.getElementById("avatarGrande").textContent = iniciais;
-  document.getElementById("saudacaoUsuario").textContent = "Olá, " + primeiroNome + "! 👋";
+
+  // Exibe foto da conta Google quando disponível (com fallback automático para iniciais)
+  ["avatarIniciais", "avatarGrande"].forEach(function (idAv) {
+    const el = document.getElementById(idAv);
+    if (!el) return;
+    if (usuarioAtual.foto) {
+      el.innerHTML = '<img src="' + usuarioAtual.foto + '" alt="' + primeiroNome + '" referrerpolicy="no-referrer">';
+      el.querySelector("img").onerror = function () { el.textContent = iniciais; };
+    } else {
+      el.textContent = iniciais;
+    }
+  });
+
+  document.getElementById("saudacaoUsuario").textContent = "Olá, " + primeiroNome + "!";
   document.getElementById("resumoRotina").textContent =
-    "Pronto para turbinar sua renda extra hoje? Você tem " + listarOportunidades().length + " oportunidades compatíveis.";
+    "Confira as " + listarOportunidades().length + " oportunidades compatíveis com sua rotina hoje.";
 
   const potencialCalculado = 450 + (usuarioAtual.habilidades.length * 75) + (usuarioAtual.diasLivres.length * 25);
   const meta = Number(usuarioAtual.metaMensal) || 1250;
@@ -46,7 +57,7 @@ function carregarDadosUsuario() {
   }
   const btnPotTopo = document.getElementById("btnAbrirSimuladorTopo");
   if (btnPotTopo) {
-    btnPotTopo.textContent = "📈 R$ " + potencialCalculado.toLocaleString("pt-BR") + "/mês";
+    btnPotTopo.textContent = "Potencial: R$ " + potencialCalculado.toLocaleString("pt-BR") + "/mês";
   }
 
   document.getElementById("badgePorcentagemMeta").textContent = "Meta " + porcentagem + "%";
@@ -300,7 +311,7 @@ function renderizarFavoritos() {
   if (favoritos.length === 0) {
     container.innerHTML =
       '<div class="empty-state-card">' +
-        '<div class="empty-state-icon">🤍</div>' +
+        '<div class="empty-state-icon">♡</div>' +
         '<h3>Nenhuma oportunidade salva ainda</h3>' +
         '<p>Clique no ícone de coração (♡) nas vagas que combinam com você para acessá-las rapidamente aqui.</p>' +
         '<button type="button" class="btn-azul" id="btnEmptyExplorar">Explorar Oportunidades →</button>' +
@@ -433,22 +444,22 @@ function abrirPaginaDetalhesVaga(vaga) {
   vagaSelecionadaParaCandidatura = vaga;
 
   document.getElementById("detTituloVaga").textContent = vaga.titulo;
-  document.getElementById("detEmpresaVaga").textContent = vaga.empresa + " • ⭐ 4.9 (Contratante verificado)";
+  document.getElementById("detEmpresaVaga").textContent = vaga.empresa + " • 4.9 (Contratante verificado)";
   document.getElementById("detDescricaoLonga").textContent =
     vaga.descricao + " Esta oportunidade foi estruturada especialmente para jovens estudantes conciliarem com a rotina escolar ou universitária.";
 
   // Badges da vaga (usando o Match dinâmico calculado com as habilidades do usuário)
   document.getElementById("detBadgesRow").innerHTML =
     '<span class="tag-verde">✓ ' + calcularMatchReal(vaga) + '% Compatível com seu perfil</span>' +
-    '<span class="badge-info-azul">🏠 ' + vaga.formato + '</span>' +
-    '<span class="badge-info-azul">⏱ ' + vaga.tempo + '</span>' +
-    '<span class="badge-info-ambar">★ Esforço: ' + vaga.nivel + '</span>';
+    '<span class="badge-info-azul">' + vaga.formato + '</span>' +
+    '<span class="badge-info-azul">' + vaga.tempo + '</span>' +
+    '<span class="badge-info-ambar">Esforço: ' + vaga.nivel + '</span>';
 
   // Checklist de entregas
   const entregas = vaga.entregas || [
     vaga.descricao,
     "Dedicação flexível: " + vaga.tempo + " (" + vaga.formato + ")",
-    "Alinhamento direto pelo Chat do Conecta+"
+    "Alinhamento direto pelo Chat do Conecta Mais"
   ];
   const boxEntregas = document.getElementById("detListaEntregas");
   boxEntregas.innerHTML = "";
@@ -471,7 +482,7 @@ function abrirPaginaDetalhesVaga(vaga) {
   // Card lateral de remuneração e resumo
   document.getElementById("detValorVaga").textContent = vaga.valor;
   document.getElementById("detPagamentoVaga").textContent =
-    "💰 " + (vaga.pagamento || "Pagamento combinado via PIX");
+    vaga.pagamento || "Pagamento combinado via PIX";
   document.getElementById("detFormatoInfo").textContent = vaga.formato;
   document.getElementById("detTempoInfo").textContent = vaga.tempo;
   document.getElementById("detNivelInfo").textContent = vaga.nivel;
@@ -540,7 +551,7 @@ document.getElementById("btnConfirmarCand").addEventListener("click", async func
   renderizarTudo();
   document.getElementById("sucessoTextoVaga").textContent =
     "Sua candidatura para '" + vagaSelecionadaParaCandidatura.titulo + "' na " +
-    vagaSelecionadaParaCandidatura.empresa + " foi enviada com seu perfil do Conecta+!";
+    vagaSelecionadaParaCandidatura.empresa + " foi enviada com seu perfil do Conecta Mais!";
   document.getElementById("sucessoProtocolo").textContent =
     "Protocolo #CM-2026-0" + resultado.candidatura.id + " • Status: Enviada em " + resultado.candidatura.data;
 

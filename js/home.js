@@ -143,7 +143,7 @@ function abrirModalVaga(vaga) {
       "<strong>Valor estimado:</strong> " + vaga.valor + "<br>" +
       "<strong>Compatibilidade:</strong> " + vaga.compatibilidade + " • <strong>Tempo:</strong> " + vaga.tempo +
     "</div>" +
-    "<p>Faça login ou crie sua conta gratuita no <strong>Conecta+</strong> para se candidatar em 1 clique.</p>" +
+    "<p>Faça login ou crie sua conta gratuita no <strong>Conecta Mais</strong> para se candidatar.</p>" +
     '<div class="modal-actions">' + botoesModal + "</div>";
 
   modal.showModal();

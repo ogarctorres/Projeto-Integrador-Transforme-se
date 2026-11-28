@@ -100,7 +100,7 @@ async function servicoLoginGoogle() {
 
       let perfil = {
         id: user.uid,
-        nome: user.displayName || "Estudante Conecta+",
+        nome: user.displayName || "Estudante Conecta Mais",
         email: user.email,
         foto: user.photoURL || "",
         escolaridade: "Estudante",
@@ -122,6 +122,7 @@ async function servicoLoginGoogle() {
         const doc = await docRef.get();
         if (doc.exists) {
           perfil = doc.data();
+          if (!perfil.foto && user.photoURL) perfil.foto = user.photoURL;
         } else {
           await docRef.set(perfil);
         }
@@ -265,7 +266,7 @@ async function servicoSalvarMensagemChat(usuarioId, contatoId, autor, texto, hor
 
 function obterStatusConexaoBanco() {
   if (firebaseEstaConfigurado()) {
-    return { online: true, texto: "☁️ Conectado ao Firebase (Auth + Firestore)" };
+    return { online: true, texto: "Conectado ao Firebase (Auth + Firestore)" };
   }
-  return { online: false, texto: "💾 Modo Demonstração Local (pronto para chaves do Firebase)" };
+  return { online: false, texto: "Modo Demonstração Local" };
 }
