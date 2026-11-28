@@ -76,82 +76,45 @@ function carregarDadosUsuario() {
   renderizarEditoresPerfil();
 }
 
-// Renderiza os botões clicáveis de habilidades e dias em "Meu Perfil" (Tela 05 do Figma)
+// Renderiza os botões clicáveis de habilidades, dias e turnos em "Meu Perfil"
 const TODAS_HABILIDADES_OPCOES = ["Edição de vídeo", "Redes sociais", "Canva", "Notion", "ABNT", "Organização", "Atendimento", "Suporte"];
 const TODOS_DIAS_OPCOES = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 const TODOS_TURNOS_OPCOES = ["Manhã", "Tarde", "Noite", "Finais de semana"];
 
-function renderizarEditoresPerfil() {
-  const boxHabs = document.getElementById("perfilEditarHabilidades");
-  const boxDias = document.getElementById("perfilEditarDias");
+function criarGrupoTags(idBox, opcoes, listaUsuario, classeAtiva, prefixoInativo) {
+  const box = document.getElementById(idBox);
+  if (!box) return;
+  box.innerHTML = "";
 
-  boxHabs.innerHTML = "";
-  // Une as habilidades padrão com quaisquer habilidades personalizadas já salvas pelo usuário
-  const listaHabsExibir = TODAS_HABILIDADES_OPCOES.slice();
-  usuarioAtual.habilidades.forEach(function (h) {
-    if (!listaHabsExibir.includes(h)) listaHabsExibir.push(h);
-  });
-
-  listaHabsExibir.forEach(function (hab) {
-    const marcada = usuarioAtual.habilidades.includes(hab);
+  opcoes.forEach(function (item) {
+    const ativo = listaUsuario.includes(item);
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "tag-toggle" + (marcada ? " ativa" : "");
-    btn.textContent = (marcada ? "✓ " : "+ ") + hab;
+    btn.className = "tag-toggle" + (ativo ? " " + classeAtiva : "");
+    btn.textContent = (ativo ? "✓ " : prefixoInativo) + item;
 
     btn.addEventListener("click", function () {
-      const idx = usuarioAtual.habilidades.indexOf(hab);
-      if (idx >= 0) {
-        usuarioAtual.habilidades.splice(idx, 1);
-      } else {
-        usuarioAtual.habilidades.push(hab);
-      }
+      const idx = listaUsuario.indexOf(item);
+      if (idx >= 0) listaUsuario.splice(idx, 1);
+      else listaUsuario.push(item);
       renderizarEditoresPerfil();
     });
-    boxHabs.appendChild(btn);
+    box.appendChild(btn);
   });
-
-  boxDias.innerHTML = "";
-  TODOS_DIAS_OPCOES.forEach(function (dia) {
-    const marcado = usuarioAtual.diasLivres.includes(dia);
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "tag-toggle" + (marcado ? " dia-ativo" : "");
-    btn.textContent = (marcado ? "✓ " : "") + dia;
-
-    btn.addEventListener("click", function () {
-      const idx = usuarioAtual.diasLivres.indexOf(dia);
-      if (idx >= 0) {
-        usuarioAtual.diasLivres.splice(idx, 1);
-      } else {
-        usuarioAtual.diasLivres.push(dia);
-      }
-      renderizarEditoresPerfil();
-    });
-    boxDias.appendChild(btn);
-  });
-
-  const boxTurnos = document.getElementById("perfilEditarTurnos");
-  if (boxTurnos) {
-    boxTurnos.innerHTML = "";
-    TODOS_TURNOS_OPCOES.forEach(function (turno) {
-      const ativo = usuarioAtual.turnos.includes(turno);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tag-toggle" + (ativo ? " ativa" : "");
-      btn.textContent = (ativo ? "✓ " : "+ ") + turno;
-      btn.addEventListener("click", function () {
-        const idx = usuarioAtual.turnos.indexOf(turno);
-        if (idx >= 0) usuarioAtual.turnos.splice(idx, 1);
-        else usuarioAtual.turnos.push(turno);
-        renderizarEditoresPerfil();
-      });
-      boxTurnos.appendChild(btn);
-    });
-  }
 }
 
-// Função auxiliar para trocar de aba
+function renderizarEditoresPerfil() {
+  const listaHabs = TODAS_HABILIDADES_OPCOES.slice();
+  usuarioAtual.habilidades.forEach(function (h) {
+    if (!listaHabs.includes(h)) listaHabs.push(h);
+  });
+
+  criarGrupoTags("perfilEditarHabilidades", listaHabs, usuarioAtual.habilidades, "ativa", "+ ");
+  criarGrupoTags("perfilEditarDias", TODOS_DIAS_OPCOES, usuarioAtual.diasLivres, "dia-ativo", "");
+  criarGrupoTags("perfilEditarTurnos", TODOS_TURNOS_OPCOES, usuarioAtual.turnos, "ativa", "+ ");
+}
+
+// Função auxiliar para trocar de aba sem recarregar a página
 function abrirAbaPainel(idSecao) {
   document.querySelectorAll(".menu-btn").forEach(function (b) {
     b.classList.toggle("active", b.dataset.sec === idSecao);
@@ -161,21 +124,18 @@ function abrirAbaPainel(idSecao) {
   });
 }
 
-// Botões de ação rápida, sino de alertas e chip do usuário no topo
+// Conecta botões de navegação rápida do topo e do dashboard
 document.querySelectorAll("[data-go]").forEach(function (btn) {
   btn.addEventListener("click", function () { abrirAbaPainel(btn.dataset.go); });
 });
-document.getElementById("btnAbrirAlertas").addEventListener("click", function () {
-  abrirAbaPainel("sec-notificacoes");
-});
-document.getElementById("btnAbrirPerfilTopo").addEventListener("click", function () {
-  abrirAbaPainel("sec-perfil");
-});
-document.getElementById("btnAbrirSimuladorTopo").addEventListener("click", function () {
-  abrirAbaPainel("sec-financeiro");
-});
-document.getElementById("cardMetaFinanceiro").addEventListener("click", function () {
-  abrirAbaPainel("sec-financeiro");
+[
+  ["btnAbrirAlertas", "sec-notificacoes"],
+  ["btnAbrirPerfilTopo", "sec-perfil"],
+  ["btnAbrirSimuladorTopo", "sec-financeiro"],
+  ["cardMetaFinanceiro", "sec-financeiro"]
+].forEach(function (par) {
+  const el = document.getElementById(par[0]);
+  if (el) el.addEventListener("click", function () { abrirAbaPainel(par[1]); });
 });
 
 // Simulador Financeiro Interativo (Tela 02.1 do Figma)
@@ -477,9 +437,9 @@ function abrirPaginaDetalhesVaga(vaga) {
   document.getElementById("detDescricaoLonga").textContent =
     vaga.descricao + " Esta oportunidade foi estruturada especialmente para jovens estudantes conciliarem com a rotina escolar ou universitária.";
 
-  // Badges da vaga
+  // Badges da vaga (usando o Match dinâmico calculado com as habilidades do usuário)
   document.getElementById("detBadgesRow").innerHTML =
-    '<span class="tag-verde">✓ ' + vaga.compatibilidade + ' Compatível com seu perfil</span>' +
+    '<span class="tag-verde">✓ ' + calcularMatchReal(vaga) + '% Compatível com seu perfil</span>' +
     '<span class="badge-info-azul">🏠 ' + vaga.formato + '</span>' +
     '<span class="badge-info-azul">⏱ ' + vaga.tempo + '</span>' +
     '<span class="badge-info-ambar">★ Esforço: ' + vaga.nivel + '</span>';
@@ -588,34 +548,7 @@ document.getElementById("btnConfirmarCand").addEventListener("click", async func
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// 5. Chat Direto com múltiplos contratantes (Tela 03.6 do Figma)
-const CONTATOS_CHAT = {
-  ana: {
-    titulo: "💬 Ana Clara — Cafeteria & Bistrô Vila Nova",
-    nome: "Ana Clara",
-    respostaAuto: "Perfeito! Combinado, vamos te enviar o briefing dos posts por aqui ainda hoje.",
-    iniciais: [
-      { tipo: "recebida", autor: "Ana Clara", hora: "10:15", texto: "Olá! Vimos seu perfil no Conecta+ e gostamos muito das suas habilidades. Você tem disponibilidade para 3 posts por semana?" }
-    ]
-  },
-  lucas: {
-    titulo: "💬 Lucas Ferreira — Estúdio PodCortes Digital",
-    nome: "Lucas Ferreira",
-    respostaAuto: "Show! Vou liberar a pasta com o episódio desta semana para você testar os 5 cortes no CapCut.",
-    iniciais: [
-      { tipo: "recebida", autor: "Lucas Ferreira", hora: "Ontem", texto: "E aí! Vi que você manda bem em Edição de Vídeo. Curte editar cortes curtos de podcast no CapCut?" }
-    ]
-  },
-  mariana: {
-    titulo: "💬 Mariana Rocha — Loja UrbanStyle E-commerce",
-    nome: "Mariana Rocha",
-    respostaAuto: "Ótimo! Nosso atendimento noturno começa às 18h30 e temos scripts prontos para facilitar.",
-    iniciais: [
-      { tipo: "recebida", autor: "Mariana Rocha", hora: "Ontem", texto: "Olá! Estamos selecionando jovens para atendimento via WhatsApp à noite e sábados. Tem interesse?" }
-    ]
-  }
-};
-
+// 5. Chat Direto com múltiplos contratantes (contatos definidos em js/dados.js)
 let contatoChatAtual = "ana";
 const chaveChatLocal = "conecta_chat_v2_" + usuarioAtual.id;
 
@@ -704,15 +637,10 @@ document.querySelectorAll(".quick-reply-btn").forEach(function (btn) {
   });
 });
 
-// 6. Troca de abas do menu
-const botoesMenu = document.querySelectorAll(".menu-btn");
-botoesMenu.forEach(function (btn) {
+// 6. Troca de abas do menu superior
+document.querySelectorAll(".menu-btn").forEach(function (btn) {
   btn.addEventListener("click", function () {
-    botoesMenu.forEach(function (b) { b.classList.remove("active"); });
-    document.querySelectorAll(".painel-sec").forEach(function (s) { s.classList.remove("active"); });
-
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.sec).classList.add("active");
+    abrirAbaPainel(btn.dataset.sec);
   });
 });
 
@@ -759,55 +687,7 @@ document.getElementById("btnSair").addEventListener("click", async function () {
   window.location.href = "../index.html";
 });
 
-// 8. Leitor de Microtutoriais clicáveis no Dashboard (Início)
-const MICROTUTORIAIS_PAINEL = [
-  {
-    titulo: "Como cobrar pelo seu 1º pacote de posts 💡",
-    sub: "Monte pacotes simples e acessíveis para cafeterias, salões e comércios do bairro",
-    passos: [
-      "1. Ofereça um pacote fechado semanal (ex: 3 artes no Canva + 2 Reels curtos editados)",
-      "2. Use templates reutilizáveis para produzir cada post em menos de 20 minutos",
-      "3. Mostre ao lojista que o pacote custa menos de R$ 20 por dia e traz clientes novos"
-    ],
-    precos: [
-      ["Pacote Básico (2 posts/sem)", "R$ 300/mês"],
-      ["Pacote Local (3 posts + 2 Reels)", "R$ 550/mês"],
-      ["Gestão Completa + Stories", "R$ 750/mês"]
-    ],
-    vagaId: 9
-  },
-  {
-    titulo: "5 formas de monetizar organização no Notion 📘",
-    sub: "Transforme sua organização de estudos em serviços rápidos e recorrentes",
-    passos: [
-      "1. Crie um painel universitário completo (provas, notas, leituras e TCC)",
-      "2. Monte um calendário editorial simples para pequenos criadores de conteúdo",
-      "3. Combine o template no Notion com formatação ABNT para aumentar seu valor por entrega"
-    ],
-    precos: [
-      ["Template Estudantil Personalizado", "R$ 60/entrega"],
-      ["Painel para Pequeno Negócio", "R$ 150/projeto"],
-      ["Combo Organização + ABNT", "R$ 220/projeto"]
-    ],
-    vagaId: 4
-  },
-  {
-    titulo: "Portfólio rápido mesmo sem clientes prévios 🚀",
-    sub: "Conquiste sua primeira vaga criando 2 amostras demonstrativas hoje mesmo",
-    passos: [
-      "1. Escolha um comércio real do seu bairro e crie 2 artes ou 2 cortes demonstrativos",
-      "2. Salve os arquivos organizados em uma pasta limpa no Google Drive",
-      "3. Envie o link da pasta junto com sua candidatura em 1 clique no Conecta+"
-    ],
-    precos: [
-      ["Semana Teste / Projeto Piloto", "R$ 120/sem"],
-      ["Pacote Mensal Recorrente", "R$ 550/mês"],
-      ["Combo Reels + Artes Feed", "R$ 700/mês"]
-    ],
-    vagaId: 1
-  }
-];
-
+// 8. Leitor de Microtutoriais clicáveis (conteúdo definido em js/dados.js)
 document.querySelectorAll("[data-micro]").forEach(function (card) {
   card.addEventListener("click", function () {
     const tut = MICROTUTORIAIS_PAINEL[Number(card.dataset.micro)];
