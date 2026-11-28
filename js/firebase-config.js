@@ -6,7 +6,7 @@
 // que é gerado a partir do ".env" (local) ou das Environment Variables (Vercel)
 // pelo script "scripts/gerar-env.js".
 //
-// Passo a passo completo no arquivo FIREBASE_GUIA.md!
+// Modelo das variáveis em ".env.example".
 // Enquanto as chaves não estiverem preenchidas, o site funciona normalmente
 // no Modo Demonstração Local (localStorage) sem quebrar nenhuma página.
 // =========================================================================

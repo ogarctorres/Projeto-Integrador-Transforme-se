@@ -31,9 +31,12 @@ projeto-integrador/
 │   ├── cadastro.js          # Cadastro por etapas (dados, idiomas, turnos, PIX, portfólio e LGPD)
 │   ├── painel.js            # Match real %, filtros, ordenação, Simulador, Detalhes, Chat multi-contato e Perfil
 │   └── acessibilidade.js    # VLibras, Modo Alto Contraste e ajuste de fonte (A- / A+)
+├── scripts/
+│   └── gerar-env.js         # Gera js/firebase-env.js a partir do .env / Vercel
 ├── firestore.rules          # Regras de segurança e privacidade LGPD do Cloud Firestore
-├── FIREBASE_GUIA.md         # Passo a passo rápido para colar as chaves do Firebase Console
-├── .gitignore               # Arquivos ignorados pelo Git
+├── .env.example             # Modelo das variáveis de ambiente do Firebase
+├── vercel.json              # Configuração de build automático na Vercel
+├── .gitignore               # Arquivos ignorados pelo Git (.env, node_modules, etc.)
 └── README.md                # Documentação oficial do repositório
 ```
 
@@ -56,7 +59,7 @@ projeto-integrador/
 - **Design UX/UI:** Figma (Design System com fonte **Inter**, paleta Azul Royal/Marinho, Verde Esmeralda e Âmbar).
 - **Metodologia:** Framework Ágil **Scrum** (*Sprints, Product Backlog, Planning, Daily, Review e Retrospective*).
 - **Acessibilidade (WCAG 2.1):** Widget oficial **VLibras**, controle de tamanho de fonte (`A-` / `A+`), foco visível por teclado e **Modo Alto Contraste** em todas as telas.
-- **Banco de Dados & Autenticação (Firebase):** Integrado com **Firebase SDK v10** (*Firebase Authentication* com E-mail/Senha, Google OAuth e Recuperação de Senha + *Cloud Firestore* com regras `firestore.rules` para LGPD), contando com fallback automático em `localStorage` para demonstrações offline. Veja [FIREBASE_GUIA.md](FIREBASE_GUIA.md) para ativar suas chaves em 5 minutos.
+- **Banco de Dados & Autenticação (Firebase):** Integrado com **Firebase SDK v10** (*Firebase Authentication* com E-mail/Senha, Google OAuth e Recuperação de Senha + *Cloud Firestore* com regras `firestore.rules` para LGPD), chaves protegidas por `.env` / Environment Variables da Vercel (`.env.example`) e fallback automático em `localStorage` para demonstrações offline.
 
 ---
 
